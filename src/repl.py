@@ -6,7 +6,8 @@ from src.model import Model, OPERATIONS
 def main():
     model = Model()
     namespace = {name: getattr(model, name) for name in OPERATIONS}
-    code.interact(banner="Operations: " + ", ".join(OPERATIONS), local=namespace)
+    caption = "Operations: " + ", ".join(OPERATIONS)
+    code.interact(banner=caption, local=namespace)
 
 
 if __name__ == "__main__":

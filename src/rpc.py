@@ -96,10 +96,8 @@ class Client:
         if len(body) > MAX_BODY:
             raise ValueError("RPC payload is too large")
         with create_connection(self.address, timeout=TIMEOUT) as connection:
-            connection.sendall(
-                bytes((opcode,)) + len(body).to_bytes(REQUEST_LENGTH, BYTE_ORDER)
-                + body
-            )
+            size_field = len(body).to_bytes(REQUEST_LENGTH, BYTE_ORDER)
+            connection.sendall(bytes((opcode,)) + size_field + body)
             size = read_number(connection, RESPONSE_LENGTH)
             if read_number(connection, OPERATION_LENGTH) != opcode:
                 raise RemoteError("RPC response operation does not match")

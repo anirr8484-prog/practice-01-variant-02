@@ -88,11 +88,14 @@ class ModelBasedRPC(RuleBasedStateMachine):
                     value["tags"] for value in self.instructions.values()
                     if value["entity"] == row["id"]
                 ]
-                expected.update((row["locale"], tag) for tag in matches or [None])
+                tags = matches or [None]
+                expected.update((row["locale"], tag) for tag in tags)
         report = self.client.report()
         assert len(report) == len(expected)
         assert {(row["locale"], row["tags"]) for row in report} == expected
 
 
 TestRPC = ModelBasedRPC.TestCase
-TestRPC.settings = settings(max_examples=45, stateful_step_count=24, deadline=None)
+TestRPC.settings = settings(
+    max_examples=45, stateful_step_count=24, deadline=None,
+)
